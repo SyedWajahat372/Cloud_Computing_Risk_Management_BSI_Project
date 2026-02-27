@@ -1,0 +1,171 @@
+[
+  {
+    "Id": 1,
+    "Name": "AWS-VM-Public-Web",
+    "AssetType": "Virtual Machine",
+    "CloudProvider": "AWS",
+    "IsPublic": true,
+    "EncryptionEnabled": false,
+    "MFAEnabled": false,
+    "LoggingEnabled": true,
+    "BackupEnabled": false,
+    "BusinessCriticality": 5,
+    "DataSensitivity": 4,
+    "Vulnerabilities": [
+      {
+        "CVE": "CVE-2023-1234",
+        "Severity": 9
+      },
+      {
+        "CVE": "CVE-2022-4567",
+        "Severity": 8
+      }
+    ]
+  },
+  {
+    "Id": 2,
+    "Name": "AWS-S3-Customer-Data",
+    "AssetType": "Object Storage",
+    "CloudProvider": "AWS",
+    "IsPublic": false,
+    "EncryptionEnabled": true,
+    "MFAEnabled": true,
+    "LoggingEnabled": false,
+    "BackupEnabled": true,
+    "BusinessCriticality": 5,
+    "DataSensitivity": 5,
+    "Vulnerabilities": []
+  },
+  {
+    "Id": 3,
+    "Name": "Azure-SQL-Production",
+    "AssetType": "Database",
+    "CloudProvider": "Azure",
+    "IsPublic": false,
+    "EncryptionEnabled": true,
+    "MFAEnabled": true,
+    "LoggingEnabled": true,
+    "BackupEnabled": true,
+    "BusinessCriticality": 4,
+    "DataSensitivity": 5,
+    "Vulnerabilities": [
+      {
+        "CVE": "CVE-2021-44228",
+        "Severity": 10
+      }
+    ]
+  },
+  {
+    "Id": 4,
+    "Name": "Azure-VM-Internal",
+    "AssetType": "Virtual Machine",
+    "CloudProvider": "Azure",
+    "IsPublic": false,
+    "EncryptionEnabled": true,
+    "MFAEnabled": false,
+    "LoggingEnabled": true,
+    "BackupEnabled": true,
+    "BusinessCriticality": 3,
+    "DataSensitivity": 3,
+    "Vulnerabilities": []
+  },
+  {
+    "Id": 5,
+    "Name": "GCP-Kubernetes-Cluster",
+    "AssetType": "Container Platform",
+    "CloudProvider": "GCP",
+    "IsPublic": true,
+    "EncryptionEnabled": true,
+    "MFAEnabled": false,
+    "LoggingEnabled": false,
+    "BackupEnabled": false,
+    "BusinessCriticality": 4,
+    "DataSensitivity": 4,
+    "Vulnerabilities": [
+      {
+        "CVE": "CVE-2022-0185",
+        "Severity": 9
+      }
+    ]
+  },
+  {
+    "Id": 6,
+    "Name": "GCP-Cloud-Storage-Archive",
+    "AssetType": "Object Storage",
+    "CloudProvider": "GCP",
+    "IsPublic": false,
+    "EncryptionEnabled": true,
+    "MFAEnabled": true,
+    "LoggingEnabled": true,
+    "BackupEnabled": true,
+    "BusinessCriticality": 2,
+    "DataSensitivity": 2,
+    "Vulnerabilities": []
+  },
+  {
+    "Id": 7,
+    "Name": "OnPrem-ERP-Server",
+    "AssetType": "On-Premise Server",
+    "CloudProvider": "On-Prem",
+    "IsPublic": false,
+    "EncryptionEnabled": false,
+    "MFAEnabled": false,
+    "LoggingEnabled": false,
+    "BackupEnabled": false,
+    "BusinessCriticality": 5,
+    "DataSensitivity": 5,
+    "Vulnerabilities": [
+      {
+        "CVE": "CVE-2020-1472",
+        "Severity": 10
+      }
+    ]
+  },
+  {
+    "Id": 8,
+    "Name": "Hybrid-Backup-System",
+    "AssetType": "Backup Service",
+    "CloudProvider": "Hybrid",
+    "IsPublic": false,
+    "EncryptionEnabled": true,
+    "MFAEnabled": true,
+    "LoggingEnabled": true,
+    "BackupEnabled": true,
+    "BusinessCriticality": 3,
+    "DataSensitivity": 3,
+    "Vulnerabilities": []
+  },
+  {
+    "Id": 9,
+    "Name": "AWS-RDS-Test",
+    "AssetType": "Database",
+    "CloudProvider": "AWS",
+    "IsPublic": true,
+    "EncryptionEnabled": false,
+    "MFAEnabled": false,
+    "LoggingEnabled": false,
+    "BackupEnabled": true,
+    "BusinessCriticality": 2,
+    "DataSensitivity": 3,
+    "Vulnerabilities": [
+      {
+        "CVE": "CVE-2021-3156",
+        "Severity": 7
+      }
+    ]
+  },
+  {
+    "Id": 10,
+    "Name": "Azure-DevOps-Build-Agent",
+    "AssetType": "CI/CD Infrastructure",
+    "CloudProvider": "Azure",
+    "IsPublic": false,
+    "EncryptionEnabled": true,
+    "MFAEnabled": true,
+    "LoggingEnabled": true,
+    "BackupEnabled": false,
+    "BusinessCriticality": 3,
+    "DataSensitivity": 2,
+    "Vulnerabilities": []
+  }
+]

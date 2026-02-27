@@ -1,0 +1,337 @@
+﻿@model CloudRiskManagementBSI.Controllers.DashboardViewModel
+
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <title>Risk Dashboard</title>
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" />
+
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <style>
+        body {
+            margin: 0;
+            padding-top: 0;
+        }
+        :root {
+            --bg: #F4F6F8;
+            --surface: #FFFFFF;
+            --border: #E5E7EB;
+            --text: #111827;
+            --muted: #6B7280;
+            --primary: #2563EB;
+            --low: #22C55E;
+            --med: #F59E0B;
+            --high: #EF4444;
+            --crit: #B91C1C;
+        }
+
+        body {
+            margin: 0;
+            background: var(--bg);
+            font-family: "Segoe UI", Arial, sans-serif;
+            color: #1F2933;
+        }
+        .page-container {
+            padding: 0px 26px 26px 26px;
+        }
+
+        .header {
+            background: var(--surface);
+            padding: 20px 24px;
+            border-radius: 14px;
+            margin-bottom: 18px;
+            border: 1px solid var(--border);
+            border-left: 6px solid var(--primary);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+
+            .header h1 {
+                margin: 0;
+                font-weight: 650;
+                color: var(--text);
+                letter-spacing: -0.2px;
+                font-size: 22px;
+            }
+
+            .header p {
+                margin: 6px 0 0 0;
+                color: var(--muted);
+                font-size: 13px;
+            }
+
+        .card {
+            background: var(--surface);
+            border-radius: 14px;
+            border: 1px solid var(--border);
+            box-shadow: 0 3px 10px rgba(0,0,0,0.05);
+            overflow: hidden;
+            height: 100%;
+        }
+
+        .card-inner {
+            padding: 16px 18px 18px 18px;
+        }
+
+        .card-header-row {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 12px;
+            margin-bottom: 10px;
+        }
+
+        .card h3 {
+            font-weight: 650;
+            color: var(--primary);
+            margin: 0;
+            font-size: 16px;
+        }
+
+        .subtext {
+            font-size: 13px;
+            color: var(--muted);
+            margin-top: 6px;
+            margin-bottom: 0;
+        }
+
+        .meta {
+            font-size: 12px;
+            color: var(--muted);
+            white-space: nowrap;
+            margin-top: 2px;
+        }
+
+        /* Legend chips */
+        .legend {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 10px;
+        }
+
+        .chip {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 6px 10px;
+            border-radius: 999px;
+            border: 1px solid var(--border);
+            background: #F9FAFB;
+            font-size: 12px;
+            color: #374151;
+            line-height: 1;
+        }
+
+        .dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+        }
+
+        /* ✅ Make table SHORT + scroll inside only */
+        .table-responsive {
+            border-radius: 12px;
+            border: 1px solid var(--border);
+            overflow: auto;
+            max-height: 280px; /* <-- short table area */
+        }
+
+        table {
+            font-size: 13px;
+            margin: 0;
+        }
+
+        thead th {
+            position: sticky;
+            top: 0;
+            z-index: 2;
+            background: var(--primary);
+            color: #FFFFFF;
+            text-align: center;
+            font-weight: 600;
+            white-space: nowrap;
+        }
+
+        tbody td {
+            text-align: center;
+            vertical-align: middle;
+        }
+
+        tbody tr:nth-child(even) {
+            background: #FAFBFF;
+        }
+
+        .table-hover tbody tr:hover {
+            background-color: #EEF2FF;
+        }
+
+        /* ✅ Make chart area look filled (not empty) */
+        .chart-wrap {
+            height: 320px; /* fixed chart height */
+        }
+
+        #riskChart {
+            width: 100% !important;
+            height: 100% !important;
+        }
+
+        /* Keep columns balanced */
+        .row {
+            align-items: stretch;
+        }
+
+        .col-lg-7, .col-lg-5 {
+            display: flex;
+        }
+
+            .col-lg-7 .card, .col-lg-5 .card {
+                width: 100%;
+            }
+    </style>
+</head>
+
+<body>
+    <div class="page-container">
+
+        <!-- Header -->
+        <div class="header">
+            <h1>Cloud Risk Dashboard</h1>
+            <p>Automated Risk & Compliance Monitoring System</p>
+        </div>
+
+        <!-- Two Column Layout -->
+        <div class="row g-4">
+
+            <!-- LEFT COLUMN -->
+            <div class="col-12 col-lg-7">
+                <div class="card">
+                    <div class="card-inner">
+
+                        <div class="card-header-row">
+                            <div>
+                                <h3>Compliance Findings</h3>
+                                <p class="subtext">Control status per asset aligned with BSI C5 & IT-Grundschutz.</p>
+                            </div>
+                            <div class="meta">View: by domain</div>
+                        </div>
+
+                        <div class="table-responsive">
+                            <table class="table table-hover table-bordered align-middle">
+                                <thead>
+                                    <tr>
+                                        <th>Asset Name</th>
+                                        <th>Access Control & IAM</th>
+                                        <th>Network Security</th>
+                                        <th>Data Protection</th>
+                                        <th>Vulnerability Management</th>
+                                        <th>Monitoring & Detection</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @foreach (var f in Model.ComplianceFindings)
+                                    {
+                                        <tr>
+                                            <td>@f.AssetName</td>
+                                            <td>@f.ComplianceStatus["Access Control & IAM"]</td>
+                                            <td>@f.ComplianceStatus["Network Security"]</td>
+                                            <td>@f.ComplianceStatus["Data Protection"]</td>
+                                            <td>@f.ComplianceStatus["Vulnerability Management"]</td>
+                                            <td>@f.ComplianceStatus["Monitoring & Detection"]</td>
+                                        </tr>
+                                    }
+                                </tbody>
+                            </table>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+
+            <!-- RIGHT COLUMN -->
+            <div class="col-12 col-lg-5">
+                <div class="card">
+                    <div class="card-inner">
+
+                        <div class="card-header-row">
+                            <div>
+                                <h3>Risk Assessment Overview</h3>
+                                <p class="subtext">Total Risk Score (0–100) categorized by severity.</p>
+
+                                <div class="legend">
+                                    <span class="chip"><span class="dot" style="background: var(--low);"></span>Low</span>
+                                    <span class="chip"><span class="dot" style="background: var(--med);"></span>Medium</span>
+                                    <span class="chip"><span class="dot" style="background: var(--high);"></span>High</span>
+                                    <span class="chip"><span class="dot" style="background: var(--crit);"></span>Critical</span>
+                                </div>
+                            </div>
+                            <div class="meta">Scale: 0–100</div>
+                        </div>
+
+                        <div class="chart-wrap">
+                            <canvas id="riskChart"></canvas>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <script>
+    var assetNames = [];
+    var riskScores = [];
+    var riskColors = [];
+
+    @foreach (var r in Model.RiskResults)
+    {
+        var color = "#22C55E";
+        if (r.RiskLevel == "Medium") { color = "#F59E0B"; }
+        else if (r.RiskLevel == "High") { color = "#EF4444"; }
+        else if (r.RiskLevel == "Critical") { color = "#B91C1C"; }
+
+        @:assetNames.push("@r.AssetName");
+        @:riskScores.push(@r.TotalRiskScore);
+        @:riskColors.push("@color");
+    }
+
+    var ctx = document.getElementById('riskChart').getContext('2d');
+
+    new Chart(ctx, {
+        type: 'bar',
+        data: {
+            labels: assetNames,
+            datasets: [{
+                label: 'Total Risk Score',
+                data: riskScores,
+                backgroundColor: riskColors,
+                borderColor: riskColors,
+                borderWidth: 1,
+                borderRadius: 8
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: { legend: { display: false } },
+            scales: {
+                x: { ticks: { color: "#6B7280" }, grid: { display: false } },
+                y: {
+                    beginAtZero: true,
+                    max: 100,
+                    ticks: { color: "#6B7280" },
+                    title: { display: true, text: "Risk Score", color: "#6B7280" },
+                    grid: { color: "rgba(107,114,128,0.18)" }
+                }
+            }
+        }
+    });
+    </script>
+
+</body>
+</html>

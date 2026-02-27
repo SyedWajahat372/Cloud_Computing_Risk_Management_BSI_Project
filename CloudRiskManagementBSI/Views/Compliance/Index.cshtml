@@ -1,0 +1,24 @@
+﻿@model List<CloudRiskManagementBSI.Models.ComplianceFinding>
+
+<h2>Compliance Findings</h2>
+<table border="1" cellpadding="5">
+    <tr>
+        <th>Asset Name</th>
+        <th>Access Control & IAM</th>
+        <th>Network Security</th>
+        <th>Data Protection</th>
+        <th>Vulnerability Management</th>
+        <th>Monitoring & Detection</th>
+    </tr>
+    @foreach (var f in Model)
+    {
+        <tr>
+            <td>@f.AssetName</td>
+            <td>@f.ComplianceStatus["Access Control & IAM"]</td>
+            <td>@f.ComplianceStatus["Network Security"]</td>
+            <td>@f.ComplianceStatus["Data Protection"]</td>
+            <td>@f.ComplianceStatus["Vulnerability Management"]</td>
+            <td>@f.ComplianceStatus["Monitoring & Detection"]</td>
+        </tr>
+    }
+</table>
